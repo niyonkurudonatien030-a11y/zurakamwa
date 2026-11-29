@@ -1,0 +1,3 @@
+-r requirements.txt
+# Only for scripts/seed_demo.py (draws demo photos):
+Pillow>=10.0

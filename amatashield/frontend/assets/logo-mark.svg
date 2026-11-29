@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 140" role="img" aria-label="AmataShield">
+  <path d="M64 4 L116 22 V66 C116 98 94 120 64 132 C34 120 12 98 12 66 V22 Z" fill="#0B5D3B"/>
+  <path d="M64 12 L108 27 V66 C108 93 90 112 64 123 C38 112 20 93 20 66 V27 Z" fill="none" stroke="#F4B400" stroke-width="3"/>
+  <path d="M64 34 C64 34 44 58 44 74 C44 86 53 95 64 95 C75 95 84 86 84 74 C84 58 64 34 64 34 Z" fill="#FFFFFF"/>
+  <path d="M52 76 C53 84 58 88 64 88" fill="none" stroke="#7BC74D" stroke-width="4" stroke-linecap="round"/>
+</svg>

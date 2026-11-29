@@ -1,0 +1,64 @@
+# Render Blueprint for AmataShield 1.2. Render dashboard -> New -> Blueprint -> pick this repository.
+# An existing service keeps working without changes: the start command (Procfile) and the variable names
+# DEMO_DATA, ADMIN_PHONE and ADMIN_PASSWORD from the first deployment are still understood.
+services:
+  - type: web
+    name: amatashield
+    runtime: python
+    plan: free                      # FREE = demo only: the database and photos are erased on every redeploy/restart.
+    branch: master                  # change to "main" if your repository uses main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app --preload --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true         # Render creates a long random value once
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEMO_DATA
+        value: "1"                  # fictional demo users + listings in an EMPTY database. Set to 0 for real use.
+      - key: ADMIN_PHONE
+        sync: false                 # first owner staff account (sign in at /staff.html with the name "admin")
+      - key: ADMIN_PASSWORD
+        sync: false                 # 8+ characters; you must choose a 12-character password at first sign-in
+      - key: STAFF_OWNER_USERNAME
+        sync: false                 # alternative: choose your own staff name ...
+      - key: STAFF_OWNER_PASSWORD
+        sync: false                 # ... with a 12+ character password (a-z, A-Z, 0-9 and a symbol)
+      - key: STAFF_OWNER_EMAIL
+        sync: false
+      - key: SMTP_HOST
+        sync: false                 # e.g. smtp.gmail.com - for email codes and notifications
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false                 # Gmail: an "App password", not your normal password
+      - key: MAIL_FROM
+        sync: false
+      - key: SUPPORT_WHATSAPP
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: CONTACT_PHONE
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: PROFILE_PHOTOS_ENABLED
+        value: "0"                  # hidden until real users come
+      - key: RETENTION_ENABLED
+        value: "0"                  # turn on (with a daily Cron Job) when real users come
+    # For a real pilot use a PAID instance type and uncomment the disk, then set DATA_DIR and STORAGE_PERSISTENT:
+    # plan: starter
+    # disk:
+    #   name: amatashield-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    #   (also add envVars DATA_DIR=/var/data and STORAGE_PERSISTENT=1)

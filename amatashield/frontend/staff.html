@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff sign-in - AmataShield</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="row between"><a href="/"><img class="logo" src="/assets/logo.svg" alt="AmataShield"></a><div data-lang-switch></div></div>
+    <div class="card" id="s1">
+      <h1>Staff sign-in</h1>
+      <p class="muted small">For AmataShield operations, dispute reviewers, legal advisers, IT admins and the owner. Users log in <a href="/login.html">here</a>.</p>
+      <form id="f1" novalidate>
+        <label for="username">Staff name</label>
+        <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <div class="hint">At least 12 characters with small and capital letters, numbers and special characters.</div>
+        <div id="e1" class="err hidden" role="alert"></div>
+        <button class="btn navy block mt14" type="submit">Continue</button>
+      </form>
+    </div>
+    <div class="card hidden" id="enroll">
+      <h2>Set up your authenticator app</h2>
+      <ol class="small">
+        <li>Install Google Authenticator or Microsoft Authenticator on your phone.</li>
+        <li>Add an account, choose "Enter a setup key", and type this key (time-based):</li>
+      </ol>
+      <div class="secret" id="secret" data-no-translate></div>
+      <p class="small mt8"><a id="otpLink" href="#">Open in authenticator app (on this phone)</a></p>
+      <p class="small muted">Keep this key private. If you lose your phone, ask the owner or IT admin to reset your staff account.</p>
+    </div>
+    <div class="card hidden" id="s2">
+      <h2>One-time code</h2>
+      <div class="row wrap mt8" id="methods"></div>
+      <div id="emailSent" class="notice ok hidden">A code was sent to your staff email.</div>
+      <form id="f2" novalidate>
+        <label for="code">6-digit code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        <div id="e2" class="err hidden" role="alert"></div>
+        <button class="btn navy block mt14" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div class="card hidden" id="s3">
+      <h2>Choose a new password</h2>
+      <p class="small muted">Your password was set by another staff member. Choose your own now.</p>
+      <form id="f3" novalidate>
+        <label for="cur">Temporary password</label><input id="cur" type="password" autocomplete="current-password" required>
+        <label for="npw">New password</label><input id="npw" type="password" autocomplete="new-password" required>
+        <div class="hint">At least 12 characters with small and capital letters, numbers and special characters.</div>
+        <div id="e3" class="err hidden" role="alert"></div>
+        <button class="btn navy block mt14" type="submit">Save and continue</button>
+      </form>
+    </div>
+    <p class="muted small center">Staff actions are recorded in a tamper-evident history. Never share your sign-in.</p>
+  </div>
+  <script type="module" src="/js/staff-login.js"></script>
+</body>
+</html>
